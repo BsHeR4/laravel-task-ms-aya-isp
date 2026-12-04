@@ -1,8 +1,28 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\API\V1\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+/*
+|--------------------------------------------------------------------------
+| Public Identity Routes
+|--------------------------------------------------------------------------
+*/
+
+// Account Creation
+Route::post('register', [AuthController::class, 'register']);
+
+// Secure Login with Throttle Protection
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,5');
+
+/*
+|--------------------------------------------------------------------------
+| Protected Security & Management Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth:sanctum'])->group(function () {
+
+    // Session Termination
+    Route::post('logout', [AuthController::class, 'logout']);
+});
