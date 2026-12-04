@@ -3,44 +3,79 @@
 namespace App\Http\Controllers\API\V1;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\V1\Auth\LoginRequest;
+use App\Http\Requests\V1\Auth\RegistrationRequest;
+use App\Services\AuthService;
+use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Service to handle auth-related logic 
+     * and separating it from the controller
+     * 
+     * @var AuthService
      */
-    public function index() {}
+    protected $authService;
 
     /**
-     * Store a newly created resource in storage.
+     * AuthController constructor
+     *
+     * @param AuthService $authService
      */
-    public function store(Request $request)
+    public function __construct(AuthService $authService)
     {
-        //
+        // Inject the AuthService to handle auth-related logic
+        $this->authService = $authService;
     }
 
     /**
-     * Display the specified resource.
+     * Handle user registration
+     *
+     * @param RegistrationRequest $request Validates the registration credentials
+     * @return JsonResponse The success response including token and user details or an error message
      */
-    public function show(string $id)
+    public function register(RegistrationRequest $request)
     {
-        //
+        $data = $request->validated();
+        $success = $this->authService->register($data);
+
+        if ($success)
+            return $this->registerResponse($success);
+
+        return $this->errorResponse("Something Went Wrong");
+    }
+
+
+    /**
+     * Handle user login
+     *
+     * @param LoginRequest $request The incoming request containing email and password
+     * @return JsonResponse success response including user details and token (error message on failure)
+     */
+    public function login(LoginRequest $request)
+    {
+        $data = $request->validated();
+        $success = $this->authService->login($data);
+
+        if ($success)
+            return $this->loginResponse($success['user'], $success['token']);
+
+        return $this->errorResponse("Your inputs do not match our credential!");
     }
 
     /**
-     * Update the specified resource in storage.
+     * Handle user logout
+     *
+     * @return JsonResponse The success message or an error message.
      */
-    public function update(Request $request, string $id)
+    public function logout()
     {
-        //
-    }
+        $success = $this->authService->logout();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        if ($success)
+            return $this->logoutResponse();
+
+        return $this->errorResponse('Logged out faild');
     }
 }
