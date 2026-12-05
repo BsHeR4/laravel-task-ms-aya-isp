@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TaskStatus;
+use App\Models\Scopes\UserOwnershipScope;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,5 +34,20 @@ class Task extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * The "booted" method of the model.
+     *
+     * This is the standard place to register Global Scopes or Model Observers.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        // Register the UserOwnershipScope.
+        // Effect: All queries (Task::all(), Task::where...) will automatically
+        // get user's records unless disabled manually.
+        static::addGlobalScope(new UserOwnershipScope);
     }
 }
