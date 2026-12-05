@@ -3,26 +3,29 @@
 use App\Http\Controllers\API\V1\AuthController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Public Identity Routes
-|--------------------------------------------------------------------------
-*/
 
-// Account Creation
-Route::post('register', [AuthController::class, 'register']);
+Route::prefix('v1')->group(function () {
+    /*
+    |--------------------------------------------------------------------------
+    | Public Identity Routes
+    |--------------------------------------------------------------------------
+    */
 
-// Secure Login with Throttle Protection
-Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,5');
+    // Account Creation
+    Route::post('register', [AuthController::class, 'register']);
 
-/*
-|--------------------------------------------------------------------------
-| Protected Security & Management Routes
-|--------------------------------------------------------------------------
-*/
+    // Secure Login with Throttle Protection
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,5');
 
-Route::middleware(['auth:sanctum'])->group(function () {
+    /*
+    |--------------------------------------------------------------------------
+    | Protected Security & Management Routes
+    |--------------------------------------------------------------------------
+    */
 
-    // Session Termination
-    Route::post('logout', [AuthController::class, 'logout']);
+    Route::middleware(['auth:sanctum'])->group(function () {
+
+        // Session Termination
+        Route::post('logout', [AuthController::class, 'logout']);
+    });
 });
