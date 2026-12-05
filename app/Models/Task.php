@@ -2,16 +2,19 @@
 
 namespace App\Models;
 
+use App\Contracts\CacheInvalidatable;
 use App\Enums\TaskStatus;
 use App\Models\Builders\TaskBuilder;
 use App\Models\Scopes\UserOwnershipScope;
+use App\Traits\AutoFlushCache;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['title', 'description', 'status', 'user_id'])]
-class Task extends Model
+class Task extends Model implements CacheInvalidatable
 {
+    use AutoFlushCache;
 
     /**
      * Get the attributes that should be cast.
@@ -35,6 +38,18 @@ class Task extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Define cache tags to invalidate.
+     * Here we handle the "Ripple Effect".
+     */
+    public function getCacheTagsToInvalidate(): array
+    {
+        return [
+            'tasks',
+            "task_{$this->id}"
+        ];
     }
 
     /**
