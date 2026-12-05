@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TaskStatus;
+use App\Models\Builders\TaskBuilder;
 use App\Models\Scopes\UserOwnershipScope;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -35,6 +36,22 @@ class Task extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /**
+     * Create a new Eloquent query builder for the model.
+     *
+     * By overriding this method, we tell Laravel to use our custom `TaskBuilder`
+     * instead of the default `Illuminate\Database\Eloquent\Builder`.
+     * This enables intellisense for methods like `Task::query()->search()`.
+     *
+     * @param  \Illuminate\Database\Query\Builder  $query
+     * @return TaskBuilder
+     */
+    public function newEloquentBuilder($query): TaskBuilder
+    {
+        return new TaskBuilder($query);
+    }
+
 
     /**
      * The "booted" method of the model.
