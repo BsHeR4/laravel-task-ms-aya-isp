@@ -8,13 +8,14 @@ use App\Models\Builders\TaskBuilder;
 use App\Models\Scopes\UserOwnershipScope;
 use App\Traits\AutoFlushCache;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['title', 'description', 'status', 'user_id'])]
 class Task extends Model implements CacheInvalidatable
 {
-    use AutoFlushCache;
+    use AutoFlushCache, HasFactory;
 
     /**
      * Get the attributes that should be cast.

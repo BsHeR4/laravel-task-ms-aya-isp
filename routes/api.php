@@ -28,6 +28,10 @@ Route::prefix('v1')->group(function () {
 
         // Session Termination
         Route::post('logout', [AuthController::class, 'logout']);
-        Route::apiResource('tasks', TaskController::class);
+
+        /** * Task Management:
+         * Handles task CRUD operations, filtering, ownership scoping, and cache invalidation.
+         */
+        require __DIR__ . '/v1/task.php';
     });
 });
