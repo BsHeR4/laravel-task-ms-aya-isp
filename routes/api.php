@@ -32,6 +32,6 @@ Route::prefix('v1')->group(function () {
         /** * Task Management:
          * Handles task CRUD operations, filtering, ownership scoping, and cache invalidation.
          */
-        require __DIR__ . '/v1/task.php';
+        Route::apiResource('tasks', TaskController::class);
     });
 });
