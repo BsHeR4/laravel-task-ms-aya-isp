@@ -61,7 +61,7 @@ class AuthController extends Controller
         if ($success)
             return $this->loginResponse($success['user'], $success['token']);
 
-        return $this->errorResponse("Your inputs do not match our credential!");
+        return $this->errorResponse("Your inputs do not match our credential!", null, 401);
     }
 
     /**

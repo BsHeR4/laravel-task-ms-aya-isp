@@ -118,7 +118,7 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
+    'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')) . '-cache-'),
 
     /*
     |--------------------------------------------------------------------------
@@ -131,6 +131,12 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    'serializable_classes' => [
+        \Illuminate\Pagination\LengthAwarePaginator::class,
+        \Illuminate\Database\Eloquent\Collection::class,
+        \App\Models\Task::class,
+        \Illuminate\Support\Carbon::class,
+        \Carbon\Carbon::class,
+    ],
 
 ];
